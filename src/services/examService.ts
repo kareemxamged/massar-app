@@ -520,6 +520,12 @@ export const examService = {
         const totalScore = examData.total_marks;
         const answers = submission.answers || {};
 
+        // An exam finished after its time ran out still took no longer than its time.
+        const secondsTaken = submission.started_at && submission.submitted_at
+            ? Math.round((Date.parse(submission.submitted_at) - Date.parse(submission.started_at)) / 1000)
+            : 0;
+        const seconds = Math.max(0, Math.min(secondsTaken, examData.duration_minutes * 60));
+
         // Bucket per-type stats for breakdown
         const typeMap: Record<string, { total: number; correct: number; score: number; totalScore: number }> = {};
 
@@ -598,7 +604,7 @@ export const examService = {
             correctAnswers,
             wrongAnswers,
             skippedAnswers,
-            timeSpent: "45 mins", // Mock — would come from submission timestamps
+            timeSpent: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`,
             rank: "5/20",        // Mock — would come from class aggregation
             breakdown,
 
@@ -609,7 +615,7 @@ export const examService = {
             strengths: strengths.length > 0 ? strengths : ["Keep practising — you'll get there!"],
             weaknesses: weaknesses.length > 0 ? weaknesses : ["No significant weak areas detected."],
 
-            allowRetry: true,
+            allowRetry: false, // The database keeps one submission per student and exam
             classAverage: 75,
             percentile: 80
         };

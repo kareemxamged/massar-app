@@ -165,7 +165,7 @@ export function QuestionCard({ index, remove }: QuestionCardProps) {
                             <select {...register(`questions.${index}.type`)} className={styles.dropdownSelect}>
                                 <option value="mcq">{txt.typeMultiChoice}</option>
                                 <option value="true_false">{txt.typeTrueFalse}</option>
-                                <option value="subjective">{txt.typeSubjective}</option>
+                                <option value="essay">{txt.typeSubjective}</option>
                             </select>
                             <div className={styles.dropdownIcon}>
                                 <ChevronDown size={18} />

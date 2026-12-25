@@ -16,7 +16,7 @@ interface RecentActivity {
   id: string;
   type: 'exam_created' | 'submission' | 'ai_generation' | 'material_added';
   title: string;
-  subtitle: string;
+  score?: number;
   timestamp: string;
   icon: string;
 }
@@ -184,7 +184,7 @@ export function useTeacherDashboard(): DashboardData {
           id: s.id as string,
           type: 'submission',
           title: examTitle as string,
-          subtitle: `Score: ${s.score}%`,
+          score: s.score as number,
           timestamp: s.submitted_at as string,
           icon: '📝',
         });
@@ -203,7 +203,6 @@ export function useTeacherDashboard(): DashboardData {
           id: String(e.id),
           type: 'exam_created',
           title: e.title as string,
-          subtitle: 'New exam created',
           timestamp: e.created_at as string,
           icon: '📋',
         });

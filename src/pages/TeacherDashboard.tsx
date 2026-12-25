@@ -55,7 +55,7 @@ export default function TeacherDashboard() {
                         {t('teacherDashboard.welcomeBack', 'Welcome back')}, {user?.full_name?.split(' ')[0] || t('teacherDashboard.teacher', 'Teacher')}! 👋
                     </h1>
                     <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>
-                        {t('teacherDashboard.subtitle', { count: stats.totalCourses, defaultValue: `Here's what's happening across your {{count}} courses` })}
+                        {t('teacherDashboard.subtitle', { count: stats.totalCourses })}
                     </p>
                 </div>
             </div>

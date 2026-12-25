@@ -129,15 +129,15 @@
       "legend": {
         "current": "الحالي",
         "answered": "تمت الإجابة",
-        "flagged": "مُمحص",
+        "flagged": "معلّم",
         "notAnswered": "غير مُجاب"
       }
     },
     "footer": {
       "previous": "السابق",
       "overview": "نظرة عامة",
-      "marked": "تم التمحيص",
-      "mark": "تمحيص السؤال",
+      "marked": "معلّم",
+      "mark": "علّم السؤال",
       "finish": "إنهاء الامتحان",
       "next": "التالي"
     },
@@ -149,7 +149,7 @@
     "summary": {
       "title": "ملخص الامتحان",
       "answered": "مُجاب",
-      "flagged": "مُمحص",
+      "flagged": "معلّم",
       "left": "متبقي",
       "unansweredList": "الأسئلة غير المجابة:",
       "backButton": "العودة للامتحان",
@@ -227,6 +227,11 @@
       "classAvg": "متوسط الفصل",
       "percentileMsg1": "لقد سجلت أعلى من",
       "percentileMsg2": "من الطلاب الذين أدوا هذا الامتحان."
+    },
+    "retry": {
+      "title": "محاولة واحدة فقط",
+      "text": "هذا الامتحان يؤدى مرة واحدة. اسأل المدرس لمعرفة المزيد.",
+      "close": "حسنا"
     }
   },
   "examReview": {
@@ -256,7 +261,9 @@
       "noCode": "// لم يتم تقديم كود",
       "yourCode": "الكود الخاص بك:",
       "explanation": "شرح"
-    }
+    },
+    "reviewAnswers": "مراجعة الإجابات",
+    "retryExam": "إعادة الامتحان"
   },
   "studentResults": {
     "pageTitle": "النتائج الخاصة بي",
@@ -329,7 +336,8 @@
       "wednesday": "الأربعاء",
       "thursday": "الخميس",
       "friday": "الجمعة",
-      "saturday": "السبت"
+      "saturday": "السبت",
+      "emptyDay": "لا توجد امتحانات"
     },
     "list": {
       "empty": "لا توجد امتحانات في هذا الشهر.",
@@ -342,7 +350,8 @@
       "TODAY": "اليوم",
       "COMPLETED": "مكتمل",
       "MISSED": "فائت"
-    }
+    },
+    "loading": "جاري تحميل الجدول..."
   },
   "studentCourses": {
     "pageTitle": "كورساتي",
@@ -599,7 +608,18 @@
     "noDataSub": "قم بإنشاء امتحانات واستقبال إجابات لرؤية الأداء",
     "emptyTitle": "ابدأ رحلة التدريس",
     "emptyDesc": "أنشئ امتحانك الأول، ارفع محتوى الكورس، أو دع الذكاء الاصطناعي يولد لك الأسئلة.",
-    "addCourse": "إضافة كورس"
+    "addCourse": "إضافة كورس",
+    "loading": "جاري تحميل اللوحة...",
+    "retry": "إعادة المحاولة",
+    "welcome": "مرحبا",
+    "teacher": "المدرس",
+    "totalExams": "إجمالي الامتحانات",
+    "aiAndContent": "الذكاء الاصطناعي والمحتوى",
+    "subtitle": "هذا ما يحدث في موادك ({{count}})",
+    "score": "الدرجة: {{score}}%",
+    "examCreated": "امتحان جديد",
+    "minutesShort": "{{n}} د",
+    "questionsShort": "{{n}} س"
   },
   "notifications": {
     "title": "الإشعارات",

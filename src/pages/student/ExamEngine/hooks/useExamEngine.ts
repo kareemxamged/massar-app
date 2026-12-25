@@ -28,10 +28,8 @@ export function useExamEngine(exam: Exam | null, submission: any | null) {
                 const now = Date.now();
                 const remainingSeconds = Math.max(0, Math.floor((endTime - now) / 1000));
 
+                // If the time ran out while the student was away, the timer below hands the exam in.
                 setTimeLeft(remainingSeconds);
-                if (remainingSeconds === 0) {
-                    setStatus('finished');
-                }
             } else {
                 // Fallback if no started_at (shouldn't happen with new service)
                 setTimeLeft(exam.durationMinutes * 60);

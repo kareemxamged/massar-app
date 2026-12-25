@@ -18,6 +18,8 @@ import enSettings from './locales/en/settings.json';
 import arSettings from './locales/ar/settings.json';
 import enExams from './locales/en/exams.json';
 import arExams from './locales/ar/exams.json';
+import enLanding from './locales/en/landing.json';
+import arLanding from './locales/ar/landing.json';
 
 i18n
   .use(LanguageDetector)
@@ -33,6 +35,7 @@ i18n
         profile:  enProfile,
         settings: enSettings,
         exams: enExams,
+        landing: enLanding,
       },
       ar: {
         dashboard: arDashboard,
@@ -43,6 +46,7 @@ i18n
         profile:  arProfile,
         settings: arSettings,
         exams: arExams,
+        landing: arLanding,
       },
     },
     fallbackLng: 'en',

@@ -10,9 +10,11 @@
 
 import type { GeneratedQuestion, AIGenerationConfig, DocumentSource, AIProcessingState } from '../types';
 import { realAiService } from './realAiService';
+import { isDemo } from '../../../demo/session';
+import i18n from '../../../shared/i18n/config';
 
 // Mode configuration - set VITE_USE_REAL_AI=true in .env.local to use real AI
-const USE_REAL_AI = import.meta.env.VITE_USE_REAL_AI === 'true' || false;
+const USE_REAL_AI = import.meta.env.VITE_USE_REAL_AI === 'true' && !isDemo();
 
 /**
  * Main service object for AI Question Generation
@@ -146,6 +148,7 @@ async function mockGenerateQuestionsWithAI(
     config: AIGenerationConfig
 ): Promise<GeneratedQuestion[]> {
     await new Promise(resolve => setTimeout(resolve, 2000));
+    if (isDemo()) return (await import('../../../demo/sampleQuestions')).sampleQuestions(config);
     
     const questions: GeneratedQuestion[] = [];
     
@@ -276,9 +279,11 @@ async function mockGenerateQuestions(
         onProgress?.({
             status: 'generating',
             progress: 60,
-            message: isArabic 
-                ? 'الذكاء الاصطناعي يقوم بتحليل المحتوى وإنشاء الأسئلة...'
-                : 'AI is analyzing content and generating questions...',
+            message: isDemo()
+                ? i18n.t('landing:demo.sampleQuestions')
+                : isArabic
+                    ? 'الذكاء الاصطناعي يقوم بتحليل المحتوى وإنشاء الأسئلة...'
+                    : 'AI is analyzing content and generating questions...',
             provider: 'mock'
         });
         

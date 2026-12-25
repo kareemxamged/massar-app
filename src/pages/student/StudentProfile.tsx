@@ -165,7 +165,7 @@ export default function StudentProfile() {
                                 name={profileData?.full_name || user?.email}
                                 size={132} /* slightly less than 140px wrapper to account for border */
                                 className={styles.avatarImage}
-                                style={{ opacity: avatarUploading ? 0.5 : 1, transition: 'opacity 0.3s' }}
+                                style={{ width: '100%', height: '100%', fontSize: '2.5rem', opacity: avatarUploading ? 0.5 : 1, transition: 'opacity 0.3s' }}
                             />
                             <div className={styles.avatarOverlay}>
                                 {avatarUploading ? (

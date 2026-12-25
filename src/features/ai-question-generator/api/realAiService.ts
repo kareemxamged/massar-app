@@ -4,6 +4,7 @@
  * Includes PDF parsing for document text extraction
  */
 
+import { supabase } from '../../../services/supabase';
 import type { GeneratedQuestion, AIGenerationConfig, AIProcessingState } from '../types';
 
 const EDGE_FUNCTION_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-question-generator`;
@@ -20,6 +21,17 @@ interface AIResponse {
   errorDetail?: string;
   usedRAG?: boolean;
   retrievedChunks?: number;
+}
+
+/** The request carries the teacher's own login, not the key that every visitor has. */
+async function requestHeaders(): Promise<Record<string, string>> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('Not authenticated');
+  return {
+    'Authorization': `Bearer ${session.access_token}`,
+    'Content-Type': 'application/json',
+    'apikey': import.meta.env.VITE_SUPABASE_ANON_KEY
+  };
 }
 
 /**
@@ -59,16 +71,11 @@ async function indexDocumentForRAG(
   documentText: string,
   courseId?: number
 ): Promise<{ chunksProcessed: number }> {
-  const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-  if (!supabaseKey) throw new Error('Supabase key not configured');
+  const headers = await requestHeaders();
 
   const response = await fetch(PROCESS_DOCUMENT_URL, {
     method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${supabaseKey}`,
-      'Content-Type': 'application/json',
-      'apikey': supabaseKey
-    },
+    headers,
     body: JSON.stringify({ documentId, documentText, courseId })
   });
 
@@ -95,11 +102,7 @@ async function generateQuestionsWithAI(
   courseContext?: string,
   documentId?: number
 ): Promise<{ questions: GeneratedQuestion[]; provider: string; generationTime: number; usedRAG?: boolean; retrievedChunks?: number }> {
-  const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-  
-  if (!supabaseKey) {
-    throw new Error('Supabase key not configured');
-  }
+  const headers = await requestHeaders();
 
   // Build request body — prefer documentId (RAG) over documentText (legacy)
   const requestBody: Record<string, unknown> = {
@@ -122,11 +125,7 @@ async function generateQuestionsWithAI(
 
   const response = await fetch(EDGE_FUNCTION_URL, {
     method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${supabaseKey}`,
-      'Content-Type': 'application/json',
-      'apikey': supabaseKey
-    },
+    headers,
     body: JSON.stringify(requestBody)
   });
 
@@ -408,15 +407,11 @@ export const realAiService = {
    */
   async testConnection(): Promise<{ provider: string; available: boolean }> {
     try {
-      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+      const headers = await requestHeaders();
       
       const response = await fetch(EDGE_FUNCTION_URL, {
         method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${supabaseKey}`,
-          'Content-Type': 'application/json',
-          'apikey': supabaseKey
-        },
+        headers,
         body: JSON.stringify({
           config: { questionCount: 1, difficulty: 'easy', types: ['mcq'] },
           documentText: 'Test: What is 2+2? Answer: 4'

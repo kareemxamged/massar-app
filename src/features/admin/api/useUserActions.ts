@@ -76,7 +76,7 @@ export function useUserActions() {
         throw new Error('Cannot delete your own account. Please contact system administrator.');
       }
 
-      await adminApi.deleteUser(userId, currentUser);
+      await adminApi.deleteUser(userId);
     },
     onSuccess: (_, deletedUserId) => {
       // Invalidate and refetch user list

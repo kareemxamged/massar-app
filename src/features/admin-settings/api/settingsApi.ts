@@ -1,29 +1,11 @@
-import { getServiceClient, supabase } from '../../../services/supabase';
+import { callAdmin } from '../../../services/adminBackend';
+import { supabase } from '../../../services/supabase';
 import type { SystemSettings, SettingsPatch } from '../types';
 
-const svc = getServiceClient();
-
 export const settingsApi = {
-  async getSettings(): Promise<SystemSettings> {
-    const { data, error } = await svc
-      .from('system_settings')
-      .select('*')
-      .eq('id', 1)
-      .single();
-    if (error) throw error;
-    return data as SystemSettings;
-  },
+  getSettings: async (): Promise<SystemSettings> => callAdmin('settings.get', {}),
 
-  async updateSettings(patch: SettingsPatch): Promise<SystemSettings> {
-    const { data, error } = await svc
-      .from('system_settings')
-      .update({ ...patch, updated_at: new Date().toISOString() } as Record<string, unknown>)
-      .eq('id', 1)
-      .select()
-      .single();
-    if (error) throw error;
-    return data as SystemSettings;
-  },
+  updateSettings: async (patch: SettingsPatch): Promise<SystemSettings> => callAdmin('settings.update', { values: patch }),
 
   async uploadLogo(file: File): Promise<string> {
     if (!file.type.match(/image\/(png|jpeg|svg\+xml)/)) {
@@ -33,19 +15,15 @@ export const settingsApi = {
       throw new Error('Logo must be less than 2 MB.');
     }
 
-    const ext  = file.name.split('.').pop() ?? 'png';
-    const path = `logos/site-logo.${ext}`;
-    const { error } = await svc.storage
+    const { path, token, publicUrl } = await callAdmin('settings.logoUpload', { extension: file.name.split('.').pop() ?? 'png' });
+    const { error } = await supabase.storage
       .from('site-assets')
-      .upload(path, file, { upsert: true, contentType: file.type });
+      .uploadToSignedUrl(path, token, file, { contentType: file.type });
     if (error) throw error;
-    const { data: { publicUrl } } = svc.storage
-      .from('site-assets')
-      .getPublicUrl(path);
     return publicUrl;
   },
 
-  /** Public-facing read — uses anon client so it works even for unauthenticated users. */
+  /** Public-facing read: works even for people who are not signed in. */
   async getPublicSettings() {
     const { data, error } = await supabase
       .from('system_settings')

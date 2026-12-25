@@ -2,6 +2,10 @@
 
 An exam platform for universities, in Arabic and English. It was my graduation project in Information Systems, 2025 to 2026, and I led the team. Live at **[massar.kareemamgad.com](https://massar.kareemamgad.com)**.
 
+You can walk through it without an account: the first page has a student demo and a teacher demo, both on invented data.
+
+[![The first page of Massar, with the two demo entries](.github/images/landing.webp)](https://massar.kareemamgad.com)
+
 The code is here to be read. This page says what the project does, why it is built this way, and which files to open first.
 
 ## The three people who use it
@@ -30,11 +34,17 @@ The code is here to be read. This page says what the project does, why it is bui
 
 **AI writes questions, the teacher decides.** A teacher can turn course material into draft questions, then edit or drop them. The request goes to one AI service, and moves to another if the first does not answer.
 
+**The demo never reaches the database.** It is the same app with the same screens, but every request is answered inside the browser from invented tables. Closing the tab clears them.
+
+**The browser never holds the admin key.** Admin actions go to one server function. It reads the person's role from the database on every call, allows a short list of actions, and writes each decision in the log.
+
 ## Where to look in the code
 
 - [`src/pages/student/ExamEngine/hooks/useExamEngine.ts`](src/pages/student/ExamEngine/hooks/useExamEngine.ts): the clock, saving and handing in.
 - [`src/features/exam-creator`](src/features/exam-creator): building an exam step by step.
 - [`src/shared/i18n`](src/shared/i18n): Arabic and English side by side.
+- [`supabase/functions/admin-api`](supabase/functions/admin-api): the only door to admin actions, with its tests.
+- [`src/demo`](src/demo): the small stand-in database behind the demo.
 
 ## Thanks
 

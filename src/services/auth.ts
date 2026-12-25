@@ -1,23 +1,17 @@
-import { supabase, getServiceClient } from './supabase';
+import { supabase } from './supabase';
+import { callAdmin } from './adminBackend';
 import { UserProfile } from '../types';
 
-async function _writeAuditLog(
-  userId: string,
-  action: 'login' | 'logout',
-): Promise<void> {
+/** Records a login or logout. The server takes the person from their token. */
+async function recordInLog(event: 'login' | 'logout'): Promise<void> {
   try {
-    await getServiceClient()
-      .from('audit_logs')
-      .insert({
-        admin_id:        userId,
-        action_type:     action,
-        entity_affected: 'auth',
-        entity_id:       userId,
-      } as Record<string, unknown>);
+    await callAdmin('auth.log', { event });
   } catch {
     // Never block auth flow on logging failure
   }
 }
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 // Merges role-specific sub-table rows onto the flat UserProfile shape.
 export function flattenProfile(raw: any): UserProfile {
@@ -75,16 +69,17 @@ export const authService = {
             throw error;
         }
         console.log('authService: signIn successful', data);
-        if (data.user?.id) void _writeAuditLog(data.user.id, 'login');
+        void recordInLog('login');
         return data;
     },
 
     // Sign Out
     async signOut() {
-        const { data: { user } } = await supabase.auth.getUser();
+        // The token stops working after sign out, so the log line goes first.
+        // A slow answer must not keep anyone signed in.
+        await Promise.race([recordInLog('logout'), wait(1500)]);
         const { error } = await supabase.auth.signOut();
         if (error) throw error;
-        if (user?.id) void _writeAuditLog(user.id, 'logout');
     },
 
 

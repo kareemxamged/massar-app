@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
-import { useAuth } from '../../../hooks/useAuth';
+import i18n from '../../../shared/i18n/config';
 import { adminControlApi } from './adminControlApi';
 import type {
   CourseForReview,
@@ -13,9 +13,6 @@ import type {
 } from '../types';
 
 export function useAdminContent() {
-  const { user } = useAuth();
-  const adminId = user?.id ?? '';
-
   // ─── Course Queue ──────────────────────────────────────────────────────────
   const [courses, setCourses] = useState<CourseForReview[]>([]);
   const [coursesLoading, setCoursesLoading] = useState(true);
@@ -38,7 +35,7 @@ export function useAdminContent() {
   const resetCourseToReview = async (id: number) => {
     try {
       await adminControlApi.resetCourseToReview(id);
-      showToast('success', 'Course returned to review queue');
+      showToast('success', i18n.t('content:decided.course.returned'));
       await loadCourses();
     } catch {
       showToast('error', 'Failed to reset course');
@@ -48,8 +45,8 @@ export function useAdminContent() {
 
   const approveCourse = async (id: number, notes?: string) => {
     try {
-      await adminControlApi.approveCourse(id, adminId, notes);
-      showToast('success', 'Course approved successfully');
+      await adminControlApi.approveCourse(id, notes);
+      showToast('success', i18n.t('content:decided.course.approved'));
       await loadCourses();
     } catch {
       showToast('error', 'Failed to approve course');
@@ -60,8 +57,8 @@ export function useAdminContent() {
   const rejectCourse = async (id: number, notes: string) => {
     if (!notes.trim()) throw new Error('Rejection reason is required');
     try {
-      await adminControlApi.rejectCourse(id, adminId, notes);
-      showToast('success', 'Course rejected');
+      await adminControlApi.rejectCourse(id, notes);
+      showToast('success', i18n.t('content:decided.course.rejected'));
       await loadCourses();
     } catch {
       showToast('error', 'Failed to reject course');
@@ -203,7 +200,7 @@ export function useAdminContent() {
 
   const submitReport = async (courseId: number, reason: string) => {
     try {
-      await adminControlApi.submitCourseReport(courseId, adminId, reason);
+      await adminControlApi.submitCourseReport(courseId, reason);
       showToast('success', 'Report filed successfully');
       await loadReports();
     } catch {
@@ -234,7 +231,7 @@ export function useAdminContent() {
   const resetExamToReview = async (id: number) => {
     try {
       await adminControlApi.resetExamToReview(id);
-      showToast('success', 'Exam returned to review queue');
+      showToast('success', i18n.t('content:decided.exam.returned'));
       await loadExams();
     } catch {
       showToast('error', 'Failed to reset exam');
@@ -244,8 +241,8 @@ export function useAdminContent() {
 
   const approveExam = async (id: number, notes?: string) => {
     try {
-      await adminControlApi.approveExam(id, adminId, notes);
-      showToast('success', 'Exam approved — now visible to students');
+      await adminControlApi.approveExam(id, notes);
+      showToast('success', i18n.t('content:decided.exam.approved'));
       await loadExams();
     } catch {
       showToast('error', 'Failed to approve exam');
@@ -256,8 +253,8 @@ export function useAdminContent() {
   const rejectExam = async (id: number, notes: string) => {
     if (!notes.trim()) throw new Error('Rejection reason is required');
     try {
-      await adminControlApi.rejectExam(id, adminId, notes);
-      showToast('success', 'Exam rejected');
+      await adminControlApi.rejectExam(id, notes);
+      showToast('success', i18n.t('content:decided.exam.rejected'));
       await loadExams();
     } catch {
       showToast('error', 'Failed to reject exam');
@@ -287,7 +284,7 @@ export function useAdminContent() {
   const resetMaterialToReview = async (id: number) => {
     try {
       await adminControlApi.resetMaterialToReview(id);
-      showToast('success', 'Material returned to review queue');
+      showToast('success', i18n.t('content:decided.material.returned'));
       await loadMaterials();
     } catch {
       showToast('error', 'Failed to reset material');
@@ -297,8 +294,8 @@ export function useAdminContent() {
 
   const approveMaterial = async (id: number, notes?: string) => {
     try {
-      await adminControlApi.approveMaterial(id, adminId, notes);
-      showToast('success', 'Material approved — now visible to students');
+      await adminControlApi.approveMaterial(id, notes);
+      showToast('success', i18n.t('content:decided.material.approved'));
       await loadMaterials();
     } catch {
       showToast('error', 'Failed to approve material');
@@ -309,8 +306,8 @@ export function useAdminContent() {
   const rejectMaterial = async (id: number, notes: string) => {
     if (!notes.trim()) throw new Error('Rejection reason is required');
     try {
-      await adminControlApi.rejectMaterial(id, adminId, notes);
-      showToast('success', 'Material rejected');
+      await adminControlApi.rejectMaterial(id, notes);
+      showToast('success', i18n.t('content:decided.material.rejected'));
       await loadMaterials();
     } catch {
       showToast('error', 'Failed to reject material');

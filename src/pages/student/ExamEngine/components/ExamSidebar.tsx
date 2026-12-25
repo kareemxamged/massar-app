@@ -22,7 +22,7 @@ export default function ExamSidebar({
     return (
         <aside className="glass-card" style={{
             position: 'fixed',
-            top: '100px', // Below header
+            top: 'calc(var(--top-bar, 0px) + 100px)', // Below header
             [i18n.dir() === 'rtl' ? 'left' : 'right']: isOpen ? '1rem' : '-300px', // Slide in/out
             bottom: '100px', // Above footer
             width: '280px',

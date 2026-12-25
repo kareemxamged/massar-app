@@ -1,45 +1,49 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import Login from './pages/Login';
-import ForgotPassword from './pages/ForgotPassword';
-import ResetPassword from './pages/ResetPassword';
 // import Register from './pages/Register'; // REMOVED: Admin-only account creation
-import Unauthorized from './pages/Unauthorized';
-import StudentDashboard from './pages/student/StudentDashboard';
-import ExamsList from './pages/student/ExamsList';
-import ExamDetails from './pages/student/ExamDetails';
-import ExamEngine from './pages/student/ExamEngine/ExamEngine';
-import ExamResult from './pages/student/ExamResult/ExamResult';
-import ExamReview from './pages/student/ExamReview/ExamReview';
-import StudentResults from './pages/student/StudentResults';
-import StudentSchedule from './pages/student/StudentSchedule';
-import StudentCourses from './pages/student/StudentCourses';
-import StudentCourseDetails from './pages/student/StudentCourseDetails';
-import StudentProfile from './pages/student/StudentProfile';
-// ...
-import TeacherDashboard from './pages/TeacherDashboard';
-import TeacherCourses from './pages/teacher/TeacherCourses/TeacherCourses';
-import ExamCreator from './features/exam-creator/ExamCreator';
-import ManageExams from './pages/teacher/ManageExams/ManageExams';
-import TeacherProfile from './pages/teacher/TeacherProfile/TeacherProfile';
-import TeacherStudents from './pages/teacher/TeacherStudents/TeacherStudents';
-import TeacherStudentProfile from './pages/teacher/TeacherStudentProfile/TeacherStudentProfile';
-import TeacherNotifications from './pages/teacher/TeacherNotifications/TeacherNotifications';
-import QuestionBank from './pages/teacher/QuestionBank/QuestionBank';
-import AdminDashboard from './pages/AdminDashboard';
-import AdminStudents from './pages/admin/AdminStudents';
-import AdminTeachers from './pages/admin/AdminTeachers';
-import AdminContentOversight from './pages/admin/AdminContentOversight';
-import AdminSecurity from './pages/admin/AdminSecurity';
-import AdminSettings from './pages/admin/AdminSettings';
-import AdminProfile from './pages/admin/AdminProfile';
-import AdminLogin from './pages/admin/AdminLogin';
-import AdminNotifications from './pages/admin/AdminNotifications';
 import PrivateRoute from './components/PrivateRoute';
 import RootRedirect from './components/RootRedirect';
-import Layout from './components/Layout';
+import LoadingSpinner from './components/LoadingSpinner';
+
+// Each page is fetched when someone opens it, so the first visit stays light.
+const Layout = lazy(() => import('./components/Layout'));
+const Login = lazy(() => import('./pages/Login'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const Unauthorized = lazy(() => import('./pages/Unauthorized'));
+const StudentDashboard = lazy(() => import('./pages/student/StudentDashboard'));
+const ExamsList = lazy(() => import('./pages/student/ExamsList'));
+const ExamDetails = lazy(() => import('./pages/student/ExamDetails'));
+const ExamEngine = lazy(() => import('./pages/student/ExamEngine/ExamEngine'));
+const ExamResult = lazy(() => import('./pages/student/ExamResult/ExamResult'));
+const ExamReview = lazy(() => import('./pages/student/ExamReview/ExamReview'));
+const StudentResults = lazy(() => import('./pages/student/StudentResults'));
+const StudentSchedule = lazy(() => import('./pages/student/StudentSchedule'));
+const StudentCourses = lazy(() => import('./pages/student/StudentCourses'));
+const StudentCourseDetails = lazy(() => import('./pages/student/StudentCourseDetails'));
+const StudentProfile = lazy(() => import('./pages/student/StudentProfile'));
+const TeacherDashboard = lazy(() => import('./pages/TeacherDashboard'));
+const TeacherCourses = lazy(() => import('./pages/teacher/TeacherCourses/TeacherCourses'));
+const ExamCreator = lazy(() => import('./features/exam-creator/ExamCreator'));
+const ManageExams = lazy(() => import('./pages/teacher/ManageExams/ManageExams'));
+const TeacherProfile = lazy(() => import('./pages/teacher/TeacherProfile/TeacherProfile'));
+const TeacherStudents = lazy(() => import('./pages/teacher/TeacherStudents/TeacherStudents'));
+const TeacherStudentProfile = lazy(() => import('./pages/teacher/TeacherStudentProfile/TeacherStudentProfile'));
+const TeacherNotifications = lazy(() => import('./pages/teacher/TeacherNotifications/TeacherNotifications'));
+const QuestionBank = lazy(() => import('./pages/teacher/QuestionBank/QuestionBank'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const AdminStudents = lazy(() => import('./pages/admin/AdminStudents'));
+const AdminTeachers = lazy(() => import('./pages/admin/AdminTeachers'));
+const AdminContentOversight = lazy(() => import('./pages/admin/AdminContentOversight'));
+const AdminSecurity = lazy(() => import('./pages/admin/AdminSecurity'));
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
+const AdminProfile = lazy(() => import('./pages/admin/AdminProfile'));
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
+const AdminNotifications = lazy(() => import('./pages/admin/AdminNotifications'));
 
 function App() {
     return (
+        <Suspense fallback={<LoadingSpinner fullScreen />}>
         <Routes>
             <Route path="/" element={<RootRedirect />} />
             <Route path="/login" element={<Login />} />
@@ -106,6 +110,7 @@ function App() {
             {/* Default Redirect */}
             <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
+        </Suspense>
     );
 }
 

@@ -34,7 +34,7 @@ export default function WelcomeSection() {
                     </div>
                     <div className="text-start font-arabic">
                         <p className="text-xs text-gray-400 mb-1">{t('student.level')}</p>
-                        <p className="text-lg font-bold text-white tracking-wide">Level 3</p>
+                        <p className="text-lg font-bold text-white tracking-wide">3</p>
                     </div>
                 </div>
             </div>

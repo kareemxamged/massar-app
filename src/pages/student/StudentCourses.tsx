@@ -10,6 +10,10 @@ import CourseControls from '../../features/student-courses/components/CourseCont
 import CourseSidebarStats from '../../features/student-courses/components/CourseSidebarStats';
 import CourseList from '../../features/student-courses/components/CourseList';
 
+/** The different values the student's own courses have, for the filter lists. */
+const namesIn = (courses: EnrolledCourse[], field: 'semester' | 'department') =>
+    [...new Set(courses.map((course) => course[field]).filter((name): name is string => !!name))];
+
 export default function StudentCourses() {
     const { t, i18n } = useTranslation('common');
     const [searchQuery, setSearchQuery] = useState('');
@@ -95,6 +99,8 @@ export default function StudentCourses() {
                 setFilterSemester={setFilterSemester}
                 filterDept={filterDept}
                 setFilterDept={setFilterDept}
+                semesters={namesIn(courses, 'semester')}
+                departments={namesIn(courses, 'department')}
             />
 
             {/* Content Layout */}

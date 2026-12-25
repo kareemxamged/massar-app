@@ -23,7 +23,6 @@ export default function EmptyState() {
 
             <button className="relative z-10 group relative px-8 py-3.5 rounded-xl font-bold text-sm w-full sm:w-auto overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-primary-600 to-indigo-600 group-hover:opacity-90 transition-opacity" />
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-20 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary-500 to-purple-600 blur-xl opacity-0 group-hover:opacity-30 transition-opacity duration-500" />
                 <span className="relative flex items-center justify-center gap-2 text-white">
                     <Compass size={18} />

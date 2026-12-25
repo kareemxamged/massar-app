@@ -115,7 +115,7 @@ export default function ReviewCard({ question, index, showCorrectAnswer = true }
                             minWidth: '100px',
                             justifyContent: 'center'
                         }}>
-                            {opt}
+                            {t(`examEngine.question.${currentOptStr}`)}
                             {isSelected && (isCorrect ? '✅' : '❌')}
                             {showCorrectAnswer && !isSelected && isCorrectOpt && <span style={{ fontSize: '0.8rem', color: '#10b981' }}>✔ {t('examReview.card.correct')}</span>}
                         </div>

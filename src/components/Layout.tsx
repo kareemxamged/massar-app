@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, Suspense } from 'react';
 import { Link, Outlet, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
@@ -8,6 +8,8 @@ import UserAvatar from './UserAvatar';
 import NotificationBell from '../features/notifications/components/NotificationBell/NotificationBell';
 import MaintenanceScreen from './MaintenanceScreen';
 import LanguageToggle from './LanguageToggle';
+import LoadingSpinner from './LoadingSpinner';
+import { isDemo, leaveDemo } from '../demo/session';
 import styles from './Layout.module.css';
 
 import {
@@ -81,6 +83,10 @@ export default function Layout() {
         : (isRtl ? 180 : 0);
 
     const handleLogout = async () => {
+        if (isDemo()) {
+            leaveDemo();
+            return;
+        }
         const isAdmin = user?.role === 'admin';
         await signOut();
         navigate(isAdmin ? '/admin/login' : '/login');
@@ -334,7 +340,9 @@ export default function Layout() {
                             </div>
                         </div>
                     )}
-                    <Outlet key={pageKey} />
+                    <Suspense fallback={<LoadingSpinner fullScreen={false} />}>
+                        <Outlet key={pageKey} />
+                    </Suspense>
                 </main>
             </div>
         </div>

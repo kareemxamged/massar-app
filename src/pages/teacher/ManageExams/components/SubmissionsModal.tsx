@@ -71,7 +71,7 @@ export default function SubmissionsModal({ exam, onClose }: SubmissionsModalProp
     return (
         <div className={styles.overlay} onClick={handleBackdropClick}>
             <div
-                className={styles.modalContainer}
+                className={styles.modal}
             >
                 <header className={styles.header}>
                     <div className={styles.titleArea}>
@@ -167,7 +167,7 @@ export default function SubmissionsModal({ exam, onClose }: SubmissionsModalProp
                                                             {profile?.full_name || (isRtl ? 'طالب غير معروف' : 'Unknown Student')}
                                                         </span>
                                                         <span className={styles.studentId}>
-                                                            {t('submissionsModal.studentIdPrefix')}: {profile?.student_id || (isRtl ? 'غير متاح' : 'N/A')}
+                                                            {t('submissionsModal.studentIdPrefix')}: {profile?.student_profiles?.student_code || (isRtl ? 'غير متاح' : 'N/A')}
                                                         </span>
                                                     </div>
                                                 </div>

@@ -1,5 +1,6 @@
 import { Calendar, Clock } from 'lucide-react';
 import { format, isTomorrow, isToday } from 'date-fns';
+import { ar } from 'date-fns/locale/ar';
 
 interface UpcomingExam {
   id: number;
@@ -44,7 +45,7 @@ export default function UpcomingExams({ exams }: UpcomingExamsProps) {
       {exams.map((exam) => {
         const statusInfo = getStatusLabel(exam.status, exam.start_time);
         const dateStr = exam.start_time
-          ? format(new Date(exam.start_time), 'MMM d, h:mm a')
+          ? format(new Date(exam.start_time), 'MMM d, h:mm a', { locale: i18n.language.startsWith('ar') ? ar : undefined })
           : t('teacherDashboard.noDate', 'No date set');
 
         return (
@@ -62,10 +63,10 @@ export default function UpcomingExams({ exams }: UpcomingExamsProps) {
                   <Calendar size={12} /> {dateStr}
                 </span>
                 <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-                  <Clock size={12} /> {exam.duration_minutes}m
+                  <Clock size={12} /> {t('teacherDashboard.minutesShort', { n: exam.duration_minutes })}
                 </span>
                 <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                  {exam.total_questions}Q
+                  {t('teacherDashboard.questionsShort', { n: exam.total_questions })}
                 </span>
               </div>
             </div>

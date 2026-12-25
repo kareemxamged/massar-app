@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { UserProfile } from '../types';
 import { authService } from '../services/auth';
 import { supabase } from '../services/supabase';
+import { profileStorage } from '../demo/session';
 
 interface AuthContextType {
     user: UserProfile | null;
@@ -19,14 +20,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<UserProfile | null>(() => {
         // Optimistic Initialization
         try {
-            const cached = localStorage.getItem('user_profile');
+            const cached = profileStorage().getItem('user_profile');
             return cached ? JSON.parse(cached) : null;
         } catch {
             return null;
         }
     });
     // If we have a user from cache, we aren't "loading" in the blocking sense
-    const [loading, setLoading] = useState(() => !localStorage.getItem('user_profile'));
+    const [loading, setLoading] = useState(() => !profileStorage().getItem('user_profile'));
 
     // Fetch user on mount & listen for updates
     useEffect(() => {
@@ -42,7 +43,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 if (!session?.user) {
                     setUser(null);
                     setLoading(false);
-                    localStorage.removeItem('user_profile');
+                    profileStorage().removeItem('user_profile');
                     return;
                 }
 
@@ -52,7 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                     // User has enabled 2FA but hasn't verified TOTP yet!
                     setUser(null);
                     setLoading(false);
-                    localStorage.removeItem('user_profile');
+                    profileStorage().removeItem('user_profile');
                     return;
                 }
 
@@ -72,11 +73,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                             await supabase.auth.signOut();
                             setUser(null);
                             setLoading(false);
-                            localStorage.removeItem('user_profile');
+                            profileStorage().removeItem('user_profile');
                             return;
                         }
                         setUser(profile);
-                        localStorage.setItem('user_profile', JSON.stringify(profile));
+                        profileStorage().setItem('user_profile', JSON.stringify(profile));
                     }
                 } catch (error) {
                     console.error("Auth: Failed to fetch profile", error);
@@ -109,7 +110,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                             console.warn('Auth: Account suspended by admin — signing out.');
                             await supabase.auth.signOut();
                             setUser(null);
-                            localStorage.removeItem('user_profile');
+                            profileStorage().removeItem('user_profile');
                         }
                     }
                 )
@@ -128,14 +129,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const handleSignOut = async () => {
         await authService.signOut();
         setUser(null);
-        localStorage.removeItem('user_profile');
+        profileStorage().removeItem('user_profile');
     };
 
     const updateLocalUser = (updates: Partial<UserProfile>) => {
         setUser(prev => {
             if (!prev) return prev;
             const updated = { ...prev, ...updates };
-            localStorage.setItem('user_profile', JSON.stringify(updated));
+            profileStorage().setItem('user_profile', JSON.stringify(updated));
             return updated;
         });
     };
@@ -145,7 +146,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             const profile = await authService.getCurrentProfile();
             if (profile) {
                 setUser(profile);
-                localStorage.setItem('user_profile', JSON.stringify(profile));
+                profileStorage().setItem('user_profile', JSON.stringify(profile));
                 return profile;
             }
         } catch (error) {

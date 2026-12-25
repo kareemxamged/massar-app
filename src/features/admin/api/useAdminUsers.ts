@@ -65,11 +65,8 @@ export function useAdminUsers(initialFilters: AdminUserFilters = {}) {
   }, [showToast, invalidate]);
 
   const deleteUser = useCallback(async (userId: string) => {
-    const { getSupabaseClient } = await import('../../../services/supabase');
-    const { data: { session } } = await getSupabaseClient().auth.getSession();
-    const currentUserId = session?.user?.id ?? '';
     try {
-      await adminApi.deleteUser(userId, currentUserId);
+      await adminApi.deleteUser(userId);
       showToast('Account deleted successfully.', 'success');
       invalidate();
     } catch (err) {

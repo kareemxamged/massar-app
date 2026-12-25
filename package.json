@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test supabase/functions/admin-api/handler.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.88.0",

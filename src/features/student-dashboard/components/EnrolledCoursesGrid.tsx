@@ -49,9 +49,8 @@ export default function EnrolledCoursesGrid({ courses }: Props) {
                         <div className="flex justify-end">
                             <Link to={`/student/courses/${course.courseId}`} className="relative group/btn px-6 py-2.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 overflow-hidden transition-all z-10 border border-white/10 hover:border-primary-500/50 hover:shadow-lg hover:shadow-primary-500/20">
                                 <div className="absolute inset-0 bg-white/5 group-hover/btn:bg-primary-500/20 transition-colors" />
-                                <div className="absolute inset-0 opacity-0 group-hover/btn:opacity-100 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
                                 <span className="relative flex items-center justify-center gap-2 text-white group-hover/btn:text-primary-300 transition-colors">
-                                    <Eye size={18} /> {t('student.details', 'التفاصيل')}
+                                    <Eye size={18} /> {t('student.details')}
                                 </span>
                             </Link>
                         </div>

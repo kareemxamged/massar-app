@@ -111,16 +111,16 @@ export default function ResultFooter({ data }: ResultFooterProps) {
                         <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>
                             <Lock size={40} style={{ opacity: 0.6 }} />
                         </div>
-                        <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem' }}>Retry Not Allowed</h3>
+                        <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem' }}>{t('examResult.retry.title')}</h3>
                         <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: '1.6' }}>
-                            This exam is set to one-time only. You cannot retake it at this moment. Please contact your instructor for more information.
+                            {t('examResult.retry.text')}
                         </p>
                         <button
                             className="btn-primary"
                             style={{ width: '100%' }}
                             onClick={() => setShowRetryModal(false)}
                         >
-                            Understood
+                            {t('examResult.retry.close')}
                         </button>
                     </div>
                 </div>

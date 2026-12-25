@@ -139,13 +139,15 @@
 /* Content */
 .content {
     flex: 1;
-    overflow-y: auto;
+    min-height: 0;
+    overflow: auto;
     padding: 1.5rem 2rem;
 }
 
 /* Table */
 .table {
     width: 100%;
+    min-width: 640px;
     border-collapse: collapse;
     text-align: start;
 }

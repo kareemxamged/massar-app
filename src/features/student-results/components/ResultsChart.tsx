@@ -19,7 +19,7 @@ export default function ResultsChart({ results }: ResultsChartProps) {
             <div className={styles.chartWrapper}>
                 {results.length > 1 ? (
                     <div className={styles.chartContainer} style={{ direction: 'ltr' /* Recharts needs LTR block to render correctly, but we can reverse the XAxis if we want, or just leave it LTR since dates progress rightward */ }}>
-                        <ResponsiveContainer width="100%" height="100%">
+                        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 1, height: 1 }}>
                             <LineChart data={[...results].reverse()} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
                                 <defs>
                                     <linearGradient id="colorScore" x1="0" y1="0" x2="1" y2="0">

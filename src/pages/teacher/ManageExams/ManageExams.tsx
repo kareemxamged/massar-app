@@ -53,7 +53,7 @@ export default function ManageExams() {
         setLoading(true);
         try {
             const data = await examService.getExams();
-            setExams(data.map(exam => ({ ...exam, submissions_count: 0 })));
+            setExams(data.map(exam => ({ ...exam, submissions_count: exam.submissions?.length ?? 0 })));
         } catch (error) {
             console.error('Failed to load exams:', error);
         } finally {

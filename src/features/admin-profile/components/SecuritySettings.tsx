@@ -1,6 +1,5 @@
 import ReactDOM from 'react-dom';
 import { useState, useEffect } from 'react';
-import { createClient } from '@supabase/supabase-js';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -10,7 +9,7 @@ import {
   Eye, EyeOff, Lock, X, Copy,
 } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
-import { supabase } from '../../../services/supabase';
+import { supabase, createTemporaryClient } from '../../../services/supabase';
 import { toast } from 'react-hot-toast';
 
 interface Props {
@@ -134,11 +133,7 @@ export default function SecuritySettings({ authUser, createdAt }: Props) {
 
   const onSubmit = async (data: FormData) => {
     if (!authUser?.email) { toast.error(isRtl ? 'غير مصرح لك' : 'Unauthorized'); return; }
-    const tempClient = createClient(
-      import.meta.env.VITE_SUPABASE_URL,
-      import.meta.env.VITE_SUPABASE_ANON_KEY,
-      { auth: { persistSession: false, autoRefreshToken: false } },
-    );
+    const tempClient = createTemporaryClient();
     const { error: signInErr } = await tempClient.auth.signInWithPassword({ email: authUser.email, password: data.currentPassword });
     if (signInErr) { toast.error(isRtl ? 'كلمة المرور الحالية غير صحيحة' : 'Current password is incorrect'); return; }
     if (is2FAEnabled) { setPendingPw(data.newPassword); setMfaBypass(true); return; }

@@ -156,7 +156,7 @@ export default function AIQuestionGenerator({
         questionCount: 5,
         difficulty: 'medium',
         types: ['mcq', 'true_false'],
-        language: 'en',
+        language: isRtl ? 'ar' : 'en',
         courseId
     });
 

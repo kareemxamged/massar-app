@@ -14,7 +14,7 @@ import { toast } from 'react-hot-toast';
 export function Step2Builder() {
     const { t, i18n } = useTranslation('exams');
     const isRtl = i18n.language.startsWith('ar');
-    const { control, watch, formState: { errors } } = useFormContext<ExamFormData>();
+    const { control, watch, getValues, formState: { errors } } = useFormContext<ExamFormData>();
     const [showPicker, setShowPicker] = useState(false);
     const [showAIGenerator, setShowAIGenerator] = useState(false);
 
@@ -71,12 +71,19 @@ export function Step2Builder() {
         });
     };
 
+    /** The form opens with one empty question. Imported questions take its place. */
+    const dropEmptyStarter = () => {
+        const current = getValues('questions');
+        if (current.length === 1 && !current[0].text.trim()) remove(0);
+    };
+
     const handleAIGeneration = () => {
         console.log('AI button clicked, opening AI generator modal');
         setShowAIGenerator(true);
     };
 
     const handleAIQuestionsGenerated = (questions: GeneratedQuestion[]) => {
+        dropEmptyStarter();
         questions.forEach(q => {
             append({
                 text: q.text,
@@ -98,6 +105,7 @@ export function Step2Builder() {
     };
 
     const handleSelectQuestions = (selectedQuestions: Question[]) => {
+        dropEmptyStarter();
         selectedQuestions.forEach(q => {
             let options: string[] = [];
             let correctAnswer = '';

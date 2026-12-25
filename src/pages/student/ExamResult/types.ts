@@ -19,7 +19,7 @@ export interface ExamResultData {
     correctAnswers: number;
     wrongAnswers: number;
     skippedAnswers: number;
-    timeSpent: string; // e.g., "45 mins"
+    timeSpent: string; // minutes:seconds
     rank: string; // e.g., "3/50"
 
     // Performance Breakdown

@@ -9,6 +9,8 @@ interface CourseControlsProps {
     setFilterSemester: (v: string) => void;
     filterDept: string;
     setFilterDept: (v: string) => void;
+    semesters: string[];
+    departments: string[];
 }
 
 export default function CourseControls({
@@ -17,7 +19,9 @@ export default function CourseControls({
     filterSemester,
     setFilterSemester,
     filterDept,
-    setFilterDept
+    setFilterDept,
+    semesters,
+    departments
 }: CourseControlsProps) {
     const { t, i18n } = useTranslation('common');
     const isRtl = i18n.dir() === 'rtl';
@@ -45,8 +49,7 @@ export default function CourseControls({
                         className={styles.dropdownSelect}
                     >
                         <option value="all">{t('studentCourses.allSemesters', 'All Semesters')}</option>
-                        <option value="Fall 2024">Fall 2024</option>
-                        <option value="Spring 2024">Spring 2024</option>
+                        {semesters.map((name) => <option key={name} value={name}>{name}</option>)}
                     </select>
                     <div className={styles.dropdownIcon} style={{ right: isRtl ? 'auto' : '12px', left: isRtl ? '12px' : 'auto' }}>
                         <Filter size={18} />
@@ -60,8 +63,7 @@ export default function CourseControls({
                         className={styles.dropdownSelect}
                     >
                         <option value="all">{t('studentCourses.allDepartments', 'All Departments')}</option>
-                        <option value="Computer Science">Computer Science</option>
-                        <option value="Information Systems">Information Systems</option>
+                        {departments.map((name) => <option key={name} value={name}>{name}</option>)}
                     </select>
                     <div className={styles.dropdownIcon} style={{ right: isRtl ? 'auto' : '12px', left: isRtl ? '12px' : 'auto' }}>
                         <Filter size={18} />

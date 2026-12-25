@@ -227,6 +227,11 @@
       "classAvg": "Class Average",
       "percentileMsg1": "You scored higher than",
       "percentileMsg2": "of students who took this exam."
+    },
+    "retry": {
+      "title": "One attempt only",
+      "text": "This exam can be taken once. Your teacher can tell you more.",
+      "close": "OK"
     }
   },
   "examReview": {
@@ -256,7 +261,9 @@
       "noCode": "// No code submitted",
       "yourCode": "Your Code:",
       "explanation": "Explanation"
-    }
+    },
+    "reviewAnswers": "Review Answers",
+    "retryExam": "Retry Exam"
   },
   "studentResults": {
     "pageTitle": "My Results",
@@ -329,7 +336,8 @@
       "wednesday": "Wed",
       "thursday": "Thu",
       "friday": "Fri",
-      "saturday": "Sat"
+      "saturday": "Sat",
+      "emptyDay": "No exams"
     },
     "list": {
       "empty": "No exams found for this month.",
@@ -342,7 +350,8 @@
       "TODAY": "TODAY",
       "COMPLETED": "COMPLETED",
       "MISSED": "MISSED"
-    }
+    },
+    "loading": "Loading schedule..."
   },
   "studentCourses": {
     "pageTitle": "My Courses",
@@ -599,7 +608,18 @@
     "noDataSub": "Create exams and receive submissions to see performance insights",
     "emptyTitle": "Start Your Teaching Journey",
     "emptyDesc": "Create your first exam, upload course materials, or let AI generate questions for you.",
-    "addCourse": "Add Course"
+    "addCourse": "Add Course",
+    "loading": "Loading dashboard...",
+    "retry": "Retry",
+    "welcome": "Welcome",
+    "teacher": "Teacher",
+    "totalExams": "Total Exams",
+    "aiAndContent": "AI & Content",
+    "subtitle": "Here's what's happening across your courses ({{count}})",
+    "score": "Score: {{score}}%",
+    "examCreated": "New exam created",
+    "minutesShort": "{{n}}m",
+    "questionsShort": "{{n}}Q"
   },
   "notifications": {
     "title": "Notifications",

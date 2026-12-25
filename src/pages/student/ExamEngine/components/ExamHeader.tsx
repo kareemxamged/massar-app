@@ -39,11 +39,11 @@ export default function ExamHeader({
     return (
         <header className="glass-card" style={{
             position: 'fixed',
-            top: 0,
+            top: 'var(--top-bar, 0px)',
             left: 0,
             right: 0,
             zIndex: 50,
-            padding: '1rem 2rem',
+            padding: '1rem clamp(1rem, 4vw, 2rem)',
             borderRadius: 0,
             borderTop: 'none',
             borderLeft: 'none',
@@ -53,16 +53,16 @@ export default function ExamHeader({
             gap: '1rem'
         }}>
             {/* Top Row: Title, Timer, Status */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
 
                 {/* Title */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
                     <div style={{ color: 'var(--primary)', display: 'flex' }}>
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" width="24" height="24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
                         </svg>
                     </div>
-                    <h1 style={{ fontSize: '1.25rem', fontWeight: '600', margin: 0 }}>{title}</h1>
+                    <h1 title={title} style={{ fontSize: 'clamp(1rem, 4vw, 1.25rem)', fontWeight: '600', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</h1>
                 </div>
 
                 {/* Timer */}
@@ -70,7 +70,7 @@ export default function ExamHeader({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.5rem',
-                    fontSize: '1.5rem',
+                    fontSize: 'clamp(1.2rem, 5vw, 1.5rem)',
                     fontWeight: '700',
                     fontFamily: 'monospace',
                     color: getTimerColor(),
@@ -95,7 +95,7 @@ export default function ExamHeader({
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" width="18" height="18">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
-                            <span>{t('examEngine.header.saved')}</span>
+                            <span className="hidden-mobile">{t('examEngine.header.saved')}</span>
                         </>
                     ) : (
                         <span>{t('examEngine.header.saving')}</span>

@@ -22,7 +22,7 @@ export default function CourseTabs({ activeTab, switchTab, tabCounts }: CourseTa
     return (
         <div style={{
             display: 'flex', gap: '0.25rem', marginBottom: '1.5rem',
-            borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0',
+            borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0', overflowX: 'auto', overflowY: 'hidden',
             direction: i18n.dir()
         }}>
             {TAB_CONFIG.map(tab => {
@@ -38,7 +38,7 @@ export default function CourseTabs({ activeTab, switchTab, tabCounts }: CourseTa
                             color: active ? 'white' : 'var(--text-muted)',
                             fontWeight: active ? 700 : 400, fontSize: '0.9rem',
                             borderBottom: active ? '2px solid var(--primary)' : '2px solid transparent',
-                            cursor: 'pointer', textTransform: 'capitalize',
+                            cursor: 'pointer', textTransform: 'capitalize', whiteSpace: 'nowrap',
                             position: 'relative', bottom: '-1px'
                         }}>
                         <span style={{ color: active ? 'var(--primary)' : 'inherit' }}>{tab.icon}</span>

@@ -1,0 +1,63 @@
+{
+  "title": "MASSAR, university exams online",
+  "skip": "Skip to the page",
+  "nav": { "login": "Log in", "language": "عربي", "languageLabel": "التبديل إلى العربية" },
+  "sheet": {
+    "project": "Project",
+    "projectValue": "Graduation project, Information Systems",
+    "year": "Year",
+    "yearValue": "2025 to 2026",
+    "lead": "Team lead",
+    "leadValue": "Kareem Amged"
+  },
+  "hero": {
+    "heading": "University exams, from the first question to the final mark.",
+    "text": "MASSAR is an exam platform in Arabic and English. The teacher builds the exam, the student takes it against a clock, and the admin keeps the place in order."
+  },
+  "question": {
+    "number": "Question 1",
+    "text": "How would you like to enter?",
+    "note": "No account needed. The demo runs on invented data inside your browser.",
+    "student": "As a student",
+    "studentText": "Take a five minute exam against the clock, then see your result.",
+    "teacher": "As a teacher",
+    "teacherText": "Build an exam in three steps and look through the question bank."
+  },
+  "see": {
+    "heading": "Three things to look for",
+    "clock": {
+      "heading": "The clock belongs to the exam",
+      "text": "Start the student exam, answer a question, then refresh the page (your browser will ask you first). The time kept running and your answer is still there. When the clock reaches zero, the exam hands itself in.",
+      "alt": "A student's exam page: one question with four options, the time left at the top, and the list of questions at the side."
+    },
+    "bank": {
+      "heading": "Questions are written once",
+      "text": "Teachers keep a bank of questions for each course, sorted by type and difficulty, and pull from it while building an exam.",
+      "alt": "The teacher's question bank, with filters for type and difficulty above the list."
+    },
+    "mirror": {
+      "heading": "Arabic is not an afterthought",
+      "text": "Switch the language and the whole page turns around: menus, forms, the exam itself. Press the language button in the demo and see.",
+      "alt": "The same student dashboard in English and in Arabic, each one the mirror of the other."
+    }
+  },
+  "admin": {
+    "heading": "And the admin?",
+    "text": "The admin adds students and teachers, approves courses and exams before anyone sees them, and reads the log of who did what. This part has no live demo, so here is a short silent recording on the same invented data.",
+    "label": "Silent recording of the admin panel"
+  },
+  "about": {
+    "heading": "Who made it",
+    "text": "MASSAR is the graduation project of a team I led. The code is public, and the README says why it was built this way.",
+    "code": "Read the code on GitHub",
+    "site": "More of my work",
+    "login": "Already have an account? Log in"
+  },
+  "demo": {
+    "label": "Demo",
+    "role": { "student": "Demo, student", "teacher": "Demo, teacher", "admin": "Demo, admin" },
+    "note": "All names and marks are invented.",
+    "exit": "Exit",
+    "sampleQuestions": "No AI is called in the demo. These are ready made questions, so you can see the next step."
+  }
+}

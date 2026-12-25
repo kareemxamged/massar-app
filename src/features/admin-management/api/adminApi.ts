@@ -1,9 +1,8 @@
-import { getSupabaseClient, getServiceClient } from '../../../services/supabase';
+import { callAdmin } from '../../../services/adminBackend';
+import { getSupabaseClient } from '../../../services/supabase';
 import type { UserProfile, Major, AcademicLevel } from '../../../types';
 
-// Use singleton clients - no duplicate instances
 const anonClient = getSupabaseClient();
-const serviceClient = getServiceClient();
 
 export interface UserFilters {
   role?: 'student' | 'teacher';
@@ -30,21 +29,9 @@ export const adminApi = {
     return data as UserProfile[];
   },
 
-  async updateUserStatus(userId: string, status: 'active' | 'suspended') {
-    const { error } = await serviceClient
-      .from('profiles')
-      .update({ status, updated_at: new Date().toISOString() })
-      .eq('id', userId);
-    if (error) throw error;
-  },
+  updateUserStatus: (userId: string, status: 'active' | 'suspended') => callAdmin('users.setStatus', { userId, status }),
 
-  async deleteUser(userId: string) {
-    const { error } = await serviceClient
-      .from('profiles')
-      .delete()
-      .eq('id', userId);
-    if (error) throw error;
-  },
+  deleteUser: (userId: string) => callAdmin('users.remove', { userId }),
 
   // ⚠️ IMPORTANT: Do NOT manually insert into profiles table!
   // Profile creation is handled by database triggers from auth.users
@@ -55,16 +42,8 @@ export const adminApi = {
     throw new Error('User creation is handled by auth.users. Do not manually insert into profiles table.');
   },
 
-  async updateUser(userId: string, userData: Partial<UserProfile>) {
-    const { data, error } = await serviceClient
-      .from('profiles')
-      .update({ ...userData, updated_at: new Date().toISOString() })
-      .eq('id', userId)
-      .select()
-      .single();
-    if (error) throw error;
-    return data;
-  },
+  updateUser: (userId: string, userData: Partial<UserProfile>) =>
+    callAdmin('users.update', { userId, values: { ...userData } }),
 
   async getMajors() {
     const { data, error } = await anonClient

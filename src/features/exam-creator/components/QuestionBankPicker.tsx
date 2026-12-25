@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { BookOpen, Plus, Search, X, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { questionBankService } from '../../../features/question-bank/api/questionBankService';
-import { Question, QuestionFilters, difficultyColors, difficultyLabels, questionTypeLabels } from '../../../features/question-bank/types';
+import { Question, QuestionFilters, difficultyColors } from '../../../features/question-bank/types';
 import styles from '../ExamCreator.module.css';
 
 interface QuestionBankPickerProps {
@@ -194,10 +194,10 @@ export function QuestionBankPicker({ onSelectQuestions, onClose }: QuestionBankP
                                             className={styles.pickerDifficulty}
                                             style={{ background: `${difficultyColors[question.difficulty]}20`, color: difficultyColors[question.difficulty] }}
                                         >
-                                            {difficultyLabels[question.difficulty]}
+                                            {{ easy: txt.diffEasy, medium: txt.diffMedium, hard: txt.diffHard }[question.difficulty]}
                                         </span>
                                         <span className={styles.pickerType}>
-                                            {questionTypeLabels[question.type]}
+                                            {{ multiple_choice: txt.typeMultiChoice, true_false: txt.typeTrueFalse, essay: txt.typeEssay }[question.type]}
                                         </span>
                                         {question.course && (
                                             <span className={styles.pickerCourse}>

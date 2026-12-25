@@ -4,11 +4,19 @@ export const questionSchema = z.object({
     id: z.string().optional(),
     text: z.string().min(1, 'Question text is required'),
     type: z.enum(['mcq', 'true_false', 'essay', 'short_answer', 'subjective']),
-    options: z.array(z.string()).min(2, 'At least 2 options required').optional(),
-    correct_answer: z.string().min(1, 'Please provide the correct answer'),
+    options: z.array(z.string()).optional(),
+    correct_answer: z.string(),
     marks: z.number().min(1, 'Marks must be at least 1'),
     image_url: z.string().nullable().optional(),
     explanation: z.string().optional(),
+}).superRefine((question, ctx) => {
+    if (question.type === 'mcq' && (question.options?.length ?? 0) < 2) {
+        ctx.addIssue({ code: 'custom', path: ['options'], message: 'At least 2 options required' });
+    }
+    // The teacher marks an essay by hand, so a model answer is welcome but not required.
+    if (question.type !== 'essay' && !question.correct_answer) {
+        ctx.addIssue({ code: 'custom', path: ['correct_answer'], message: 'Please provide the correct answer' });
+    }
 });
 
 export const examSchema = z.object({

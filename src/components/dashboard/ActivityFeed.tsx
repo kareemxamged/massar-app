@@ -1,10 +1,11 @@
 import { formatDistanceToNow } from 'date-fns';
+import { ar } from 'date-fns/locale/ar';
 
 interface RecentActivity {
   id: string;
   type: 'exam_created' | 'submission' | 'ai_generation' | 'material_added';
   title: string;
-  subtitle: string;
+  score?: number;
   timestamp: string;
   icon: string;
 }
@@ -52,11 +53,11 @@ export default function ActivityFeed({ activities }: ActivityFeedProps) {
                 {activity.title}
               </p>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                {activity.subtitle}
+                {activity.type === 'submission' ? t('teacherDashboard.score', { score: activity.score }) : t('teacherDashboard.examCreated')}
               </p>
             </div>
             <span className="text-xs shrink-0" style={{ color: 'rgba(148,163,184,0.6)' }}>
-              {formatDistanceToNow(new Date(activity.timestamp), { addSuffix: true })}
+              {formatDistanceToNow(new Date(activity.timestamp), { addSuffix: true, locale: i18n.language.startsWith('ar') ? ar : undefined })}
             </span>
           </div>
         );

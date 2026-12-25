@@ -104,6 +104,7 @@
     },
     "level": "Level",
     "continue": "Continue",
-    "completed": "Completed"
+    "completed": "Completed",
+    "details": "Details"
   }
 }

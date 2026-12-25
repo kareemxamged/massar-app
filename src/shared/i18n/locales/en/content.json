@@ -151,5 +151,22 @@
   },
   "reports": {
     "unknownUser": "Unknown user"
+  },
+  "decided": {
+    "course": {
+      "approved": "Course approved",
+      "rejected": "Course rejected",
+      "returned": "Course returned to the review queue"
+    },
+    "exam": {
+      "approved": "Exam approved, students can see it now",
+      "rejected": "Exam rejected",
+      "returned": "Exam returned to the review queue"
+    },
+    "material": {
+      "approved": "Material approved, students can see it now",
+      "rejected": "Material rejected",
+      "returned": "Material returned to the review queue"
+    }
   }
 }

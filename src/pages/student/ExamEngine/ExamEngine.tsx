@@ -216,7 +216,7 @@ export default function ExamEngine() {
                         style={{
                             position: 'fixed',
                             [i18n.dir() === 'rtl' ? 'left' : 'right']: '0',
-                            top: '120px',
+                            top: 'calc(var(--top-bar, 0px) + 120px)',
                             zIndex: 60,
                             background: 'var(--primary)',
                             border: 'none',

@@ -88,7 +88,14 @@
     "createStudent": "إنشاء طالب",
     "createTeacher": "إنشاء أستاذ",
     "failedSave": "فشل حفظ التغييرات.",
-    "fullNameRequired": "الاسم الكامل مطلوب."
+    "fullNameRequired": "الاسم الكامل مطلوب.",
+    "academicDegree": "الدرجة العلمية",
+    "bio": "نبذة",
+    "dateOfBirth": "تاريخ الميلاد",
+    "headline": "العنوان التعريفي",
+    "mobile": "رقم الموبايل",
+    "studentCode": "كود الطالب",
+    "yearsOfExperience": "سنوات الخبرة"
   },
   "statsModal": {
     "title": "إحصائيات الحساب",

@@ -69,7 +69,7 @@ export default function ComparisonChart({ data }: ComparisonChartProps) {
             </h3>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                {renderBar(t('examResult.chart.you'), youPct, youColor, `(${data.studentScore}/${data.totalScore} pts)`)}
+                {renderBar(t('examResult.chart.you'), youPct, youColor, `(${data.studentScore}/${data.totalScore} ${t('examResult.breakdown.pts')})`)}
                 {renderBar(t('examResult.chart.classAvg'), avgPct, avgColor, `(${data.classAverage ?? 75}%)`)}
             </div>
 

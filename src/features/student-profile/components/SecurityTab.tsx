@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Lock, Eye, EyeOff, Shield, ShieldCheck, Save, Copy } from 'lucide-react';
-import { supabase } from '../../../services/supabase';
+import { supabase, createTemporaryClient } from '../../../services/supabase';
 import { toast } from 'react-hot-toast';
 import styles from '../../../pages/student/StudentProfile.module.css';
 
@@ -163,12 +163,7 @@ export default function SecurityTab() {
 
         // Use a temporary, detached client to verify the current password
         // so we don't accidentally overwrite the user's active session!
-        const { createClient } = await import('@supabase/supabase-js');
-        const tempClient = createClient(
-            import.meta.env.VITE_SUPABASE_URL,
-            import.meta.env.VITE_SUPABASE_ANON_KEY,
-            { auth: { persistSession: false, autoRefreshToken: false } }
-        );
+        const tempClient = createTemporaryClient();
 
         const { error: signInError } = await tempClient.auth.signInWithPassword({
             email: user.email,

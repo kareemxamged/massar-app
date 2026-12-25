@@ -36,7 +36,7 @@ export default function OverviewTab({
     const isRtl = i18n.dir() === 'rtl';
 
     return (
-        <div key={`ov-${tabKey}`} style={{ ...panelStyle, display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem', direction: i18n.dir() }}>
+        <div key={`ov-${tabKey}`} className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" style={{ ...panelStyle, gap: '2rem', direction: i18n.dir() }}>
             {/* Left column */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
 
@@ -117,7 +117,7 @@ export default function OverviewTab({
                             {t('courseDetails.overview.viewAll', 'View All')} ({materials.length}) {isRtl ? <ChevronLeft size={13} /> : <ChevronRight size={13} />}
                         </button>
                     </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '0.75rem' }}>
                         {materials.length > 0 ? materials.slice(0, 4).map(mat => {
                             const meta = TYPE_META[mat.type] ?? TYPE_META.link;
                             return (
@@ -133,7 +133,7 @@ export default function OverviewTab({
                                 </div>
                             );
                         }) : (
-                            <div style={{ color: 'var(--text-muted)', gridColumn: 'span 2', fontSize: '0.9rem' }}>{t('courseDetails.overview.noMaterials', 'No materials yet.')}</div>
+                            <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('courseDetails.overview.noMaterials', 'No materials yet.')}</div>
                         )}
                     </div>
                 </div>
